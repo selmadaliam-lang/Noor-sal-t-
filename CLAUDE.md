@@ -1,168 +1,149 @@
-# CLAUDE.md - AI Assistant Guide for Noor-sal-t-
+# CLAUDE.md - Guide IA pour Yaqeen Pro
 
-> This file provides context and guidelines for AI assistants (like Claude) working on this repository.
+> Ce fichier fournit le contexte et les directives pour les assistants IA travaillant sur ce dépôt.
 
-## Project Overview
+## Aperçu du Projet
 
-**Repository:** Noor-sal-t-
-**Status:** New/Initial Setup
-**Primary Language:** TBD (not yet established)
+**Nom:** Yaqeen Pro
+**Plateforme:** iOS (iPhone + Apple Watch)
+**Langage:** Swift / SwiftUI
+**Statut:** Phase 1 - Châssis
 
-This repository is in its initial stages. The project structure, technology stack, and conventions will be established as development progresses.
+Application iOS de suivi de prière utilisant le capteur de proximité pour détecter les Sujuds (prosternations) et compter les Rakaats automatiquement.
 
 ---
 
-## Current Repository Structure
+## Feuille de Route
+
+| Phase | Objectif | État |
+|-------|----------|------|
+| 1. Châssis | Moteur de détection (proximité, comptage Rakaats, haptique) | 🔄 En cours |
+| 2. Moteur | Mentor Audio (AVFoundation, Smart Ducking) | ⏳ À faire |
+| 3. Connectivité | Écosystème Apple (WatchConnectivity, ActivityKit) | ⏳ À faire |
+| 4. Carrosserie | UI Premium & App Store (design OLED, animations) | ⏳ À faire |
+
+---
+
+## Structure du Projet
 
 ```
-Noor-sal-t-/
-├── CLAUDE.md          # AI assistant guidelines (this file)
-└── README.md          # Project description
+Yaqeen/
+├── Sources/
+│   ├── Core/              # Logique métier principale
+│   ├── Managers/          # Gestionnaires (Proximité, Audio, etc.)
+│   │   └── ProximityManager.swift
+│   └── Views/             # Vues SwiftUI
+└── Resources/             # Assets, sons, localisations
 ```
 
-As the project grows, update this section to reflect the current structure.
+---
+
+## Protocole d'Économat (Règles de Fer)
+
+### Utilisation de l'IA
+
+1. **Mode No-Explore:** Ne pas scanner tout le projet. Travailler uniquement sur le fichier concerné.
+2. **Validation avant exécution:** Montrer les commandes avant de les lancer.
+3. **IA ciblée:** Réserver l'IA pour les algorithmes complexes (détection de mouvement, audio).
+
+### Économie de Tokens
+
+- Code manuel pour les tâches simples
+- IA uniquement pour la logique complexe
+- Requêtes courtes et précises
 
 ---
 
-## Development Workflow
+## Conventions de Code Swift
 
-### Git Workflow
+### Principes
 
-1. **Branch Naming Convention:**
-   - Feature branches: `feature/<description>`
-   - Bug fixes: `fix/<description>`
-   - Documentation: `docs/<description>`
-   - AI session branches: `claude/<session-id>`
+- **Performance:** Utiliser les notifications système (0% batterie)
+- **Haptique:** Retour vibratoire discret pour validation
+- **Combine:** Utiliser `@Published` pour la réactivité
 
-2. **Commit Messages:**
-   - Use clear, descriptive commit messages
-   - Start with a verb in imperative mood (Add, Fix, Update, Remove, Refactor)
-   - Keep the first line under 72 characters
-   - Example: `Add user authentication module`
+### Style
 
-3. **Pull Requests:**
-   - Provide a clear description of changes
-   - Reference any related issues
-   - Ensure all tests pass before requesting review
+```swift
+// Bon: Notifications système efficaces
+NotificationCenter.default.addObserver(...)
 
-### Before Making Changes
-
-1. **Read existing code** before modifying - understand context first
-2. **Check for existing patterns** - follow established conventions
-3. **Run tests** (when available) before and after changes
-4. **Avoid over-engineering** - make only necessary changes
+// Bon: Feedback haptique discret
+let generator = UIImpactFeedbackGenerator(style: .medium)
+generator.impactOccurred()
+```
 
 ---
 
-## Code Conventions
+## Fichiers Importants
 
-### General Principles
-
-- **Simplicity:** Write clear, readable code
-- **Consistency:** Follow existing patterns in the codebase
-- **Security:** Never introduce vulnerabilities (XSS, SQL injection, etc.)
-- **Documentation:** Add comments only where logic isn't self-evident
-
-### File Organization (Guidelines)
-
-When adding new files, follow these conventions:
-
-| Directory | Purpose |
-|-----------|---------|
-| `src/` | Main source code |
-| `tests/` | Test files |
-| `docs/` | Documentation |
-| `scripts/` | Build/utility scripts |
-| `config/` | Configuration files |
+| Fichier | Rôle |
+|---------|------|
+| `ProximityManager.swift` | Détection Sujud via capteur proximité |
+| `CLAUDE.md` | Guide IA (ce fichier) |
 
 ---
 
-## Testing
+## Logique Métier
 
-*Testing framework not yet configured.*
+### Détection des Rakaats
 
-When tests are added:
-- Run all tests before committing
-- Add tests for new features
-- Maintain test coverage for critical paths
+- **1 Rakaat = 2 Sujuds** (à implémenter)
+- Capteur de proximité détecte front proche de l'écran
+- Vibration haptique à chaque validation
+- Anti-faux positifs (différencier Sujud vs passage de main accidentel)
+
+### États du Capteur
+
+```
+Éloigné → Proche = Début Sujud
+Proche → Éloigné = Fin Sujud → Incrémenter compteur
+```
 
 ---
 
-## Building & Running
+## Directives IA
 
-*Build process not yet configured.*
+### À Faire
 
-Document build commands here when established:
+- Lire les fichiers avant modification
+- Suivre les patterns existants
+- Changements minimaux et ciblés
+- Messages de commit clairs
+- Mettre à jour CLAUDE.md si changements significatifs
+
+### À Ne Pas Faire
+
+- Ne pas ajouter de fonctionnalités non demandées
+- Ne pas refactoriser inutilement
+- Ne pas scanner tout le projet (Mode No-Explore)
+- Ne pas créer de fichiers superflus
+
+---
+
+## Build & Tests
 
 ```bash
-# Install dependencies
-# <command>
+# Ouvrir dans Xcode
+open Yaqeen.xcodeproj
 
-# Run development server
-# <command>
+# Build (Cmd+B dans Xcode)
+xcodebuild -scheme Yaqeen -sdk iphonesimulator build
 
-# Build for production
-# <command>
-
-# Run tests
-# <command>
+# Tests
+xcodebuild test -scheme Yaqeen -sdk iphonesimulator
 ```
 
 ---
 
-## Important Files
+## Journal des Modifications
 
-| File | Purpose |
-|------|---------|
-| `README.md` | Project overview and setup instructions |
-| `CLAUDE.md` | AI assistant guidelines (this file) |
-
-Add important files here as the project grows (e.g., config files, entry points).
-
----
-
-## AI Assistant Guidelines
-
-### Do's
-
-- Read files before modifying them
-- Follow existing code patterns and conventions
-- Make minimal, focused changes
-- Write clear commit messages
-- Update documentation when making significant changes
-- Ask for clarification when requirements are unclear
-
-### Don'ts
-
-- Don't add features beyond what was requested
-- Don't refactor code unnecessarily
-- Don't add excessive comments or documentation
-- Don't create files unless absolutely necessary
-- Don't introduce security vulnerabilities
-- Don't guess at unclear requirements
-
-### When Working on This Project
-
-1. **Explore first:** Understand the codebase structure before making changes
-2. **Plan changes:** Use todo lists for complex multi-step tasks
-3. **Verify changes:** Test your modifications when possible
-4. **Commit frequently:** Make atomic commits with clear messages
-5. **Update CLAUDE.md:** Keep this file current as the project evolves
+| Date | Changement |
+|------|------------|
+| 2026-02-06 | Mise à jour pour projet Yaqeen Pro |
+| 2026-02-06 | Ajout ProximityManager.swift (Phase 1) |
+| 2026-01-30 | CLAUDE.md initial créé |
 
 ---
 
-## Project-Specific Notes
-
-*Add project-specific context, gotchas, or important notes here as they are discovered.*
-
----
-
-## Changelog
-
-| Date | Change |
-|------|--------|
-| 2026-01-30 | Initial CLAUDE.md created |
-
----
-
-*This file should be updated as the project evolves. AI assistants should refer to this document for context and guidelines when working on this repository.*
+*Mis à jour au fur et à mesure de l'évolution du projet.*
